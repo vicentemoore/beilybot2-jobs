@@ -23,7 +23,7 @@ scraper = JobScraper(config.KEYWORDS, use_selenium=config.USE_SELENIUM)
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Comando /start - Mensaje de bienvenida"""
     welcome_message = """
-🤖 ¡Hola! Soy BeilyBot, tu asistente para buscar empleos en Chile.
+🤖 ¡Hola! Soy BeilyBot v2, tu asistente para buscar empleos en Chile.
 
 Comandos disponibles:
 /buscar - Buscar empleos ahora
@@ -31,6 +31,8 @@ Comandos disponibles:
 /agregar <palabra> - Agregar palabra clave
 
 El bot buscará empleos automáticamente cada {} minutos.
+
+📌 Versión: 2.0
     """.format(config.SCRAPING_INTERVAL // 60)
     
     await update.message.reply_text(welcome_message)
